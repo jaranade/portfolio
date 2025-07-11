@@ -3,7 +3,7 @@
 import { useState, useEffect } from "react"
 import Link from "next/link"
 import { useTheme } from "next-themes"
-import { Sun, Moon, Home, FolderKanban, Code, FileText, Mail, Github, Linkedin } from "lucide-react"
+import { Sun, Moon, Home, FolderKanban, Code, FileText, Phone } from "lucide-react"
 
 import { cn } from "@/lib/utils"
 import { Button } from "@/components/ui/button"
@@ -27,23 +27,17 @@ const DockHeader = () => {
     { icon: FolderKanban, label: "Projects", href: "/projects" },
     { icon: Code, label: "Skills", href: "/skills" },
     { icon: FileText, label: "Resume", href: "/resume" },
-    { icon: Github, label: "GitHub", href: "https://github.com/jaranade", external: true },
-    { icon: Linkedin, label: "LinkedIn", href: "https://www.linkedin.com/in/jaranade/", external: true },
-    { icon: Mail, label: "Email", href: "mailto:Joshuaranade18@gmail.com" }
+    { icon: Phone, label: "Contact Me", href: "/contact" }
   ]
 
   return (
     <TooltipProvider delayDuration={0}>
       <header className="fixed bottom-4 sm:bottom-8 left-1/2 -translate-x-1/2 z-50 w-[95%] sm:w-auto">
         <nav className="bg-background/80 backdrop-blur-lg border rounded-full p-1.5 sm:p-2 shadow-lg flex items-center justify-center gap-1 sm:gap-2">
-          {navigationItems.map(({ icon: Icon, label, href, external }) => (
+          {navigationItems.map(({ icon: Icon, label, href }) => (
             <Tooltip key={label}>
               <TooltipTrigger asChild>
-                <Link 
-                  href={href} 
-                  className="block"
-                  {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-                >
+                <Link href={href} className="block">
                   <Button
                     variant="ghost"
                     size="icon"

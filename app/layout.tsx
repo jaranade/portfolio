@@ -45,12 +45,12 @@ export default function RootLayout({
       <body className={`${geist.className} antialiased`}>
         <Providers>
           <div className="min-h-screen cosmic-bg relative overflow-hidden">
-          <SplashCursor 
+          {/* <SplashCursor 
   SIM_RESOLUTION={256}
   DYE_RESOLUTION={1024}
   COLOR_UPDATE_SPEED={15}
   BACK_COLOR={{ r: 0.3, g: 0, b: 0.5 }}
-/>
+/> */}
             <Stars />
             <DockHeader />
             <main>{children}</main>
