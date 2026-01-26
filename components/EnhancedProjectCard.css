@@ -1,0 +1,192 @@
+:root {
+    --pointer-x: 50%;
+    --pointer-y: 50%;
+    --pointer-from-center: 0;
+    --rotate-x: 0deg;
+    --rotate-y: 0deg;
+}
+
+.epc-wrapper {
+    perspective: 1000px;
+    position: relative;
+    width: 100%;
+}
+
+.epc-glow {
+    position: absolute;
+    inset: -20px;
+    z-index: 0;
+    pointer-events: none;
+    background: radial-gradient(circle at var(--pointer-x) var(--pointer-y),
+            rgba(59, 130, 246, 0.4) 0%,
+            transparent 50%);
+    filter: blur(40px);
+    opacity: 0;
+    transition: opacity 300ms ease;
+}
+
+.epc-wrapper:hover .epc-glow {
+    opacity: 1;
+}
+
+.epc-card {
+    position: relative;
+    background: rgba(0, 0, 0, 0.9);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 20px;
+    overflow: hidden;
+    transition: transform 0.6s ease;
+    transform: translateZ(0) rotateX(0deg) rotateY(0deg);
+    backface-visibility: hidden;
+}
+
+.epc-card.active {
+    transition: none;
+    transform: translateZ(10px) rotateX(var(--rotate-y)) rotateY(var(--rotate-x));
+}
+
+.epc-shine {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    background: radial-gradient(circle at var(--pointer-x) var(--pointer-y),
+            rgba(59, 130, 246, 0.3) 0%,
+            rgba(147, 51, 234, 0.2) 30%,
+            transparent 60%);
+    opacity: 0;
+    transition: opacity 300ms ease;
+    mix-blend-mode: screen;
+}
+
+.epc-card.active .epc-shine {
+    opacity: 1;
+}
+
+.epc-content {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+}
+
+.epc-image {
+    width: 100%;
+    aspect-ratio: 16/9;
+    overflow: hidden;
+    background: #0a0a0a;
+}
+
+.epc-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.6s ease;
+}
+
+.epc-card:hover .epc-image img {
+    transform: scale(1.05);
+}
+
+.epc-gradient-placeholder {
+    width: 100%;
+    aspect-ratio: 16/9;
+    background: linear-gradient(135deg,
+            rgba(59, 130, 246, 0.2) 0%,
+            rgba(147, 51, 234, 0.2) 100%);
+    position: relative;
+}
+
+.epc-gradient-placeholder::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(45deg,
+            transparent 30%,
+            rgba(255, 255, 255, 0.1) 50%,
+            transparent 70%);
+    animation: shimmer 3s infinite;
+}
+
+@keyframes shimmer {
+    0% {
+        transform: translateX(-100%);
+    }
+
+    100% {
+        transform: translateX(100%);
+    }
+}
+
+.epc-info {
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    flex: 1;
+}
+
+.epc-title {
+    font-size: 24px;
+    font-weight: 700;
+    color: #ffffff;
+    margin: 0;
+}
+
+.epc-description {
+    font-size: 14px;
+    line-height: 1.6;
+    color: rgba(255, 255, 255, 0.7);
+    margin: 0;
+}
+
+.epc-technologies {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.epc-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 12px 24px;
+    background: rgba(59, 130, 246, 0.1);
+    border: 1px solid rgba(59, 130, 246, 0.3);
+    border-radius: 8px;
+    color: rgba(255, 255, 255, 0.9);
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: all 0.3s ease;
+    cursor: pointer;
+    width: fit-content;
+    margin-top: auto;
+}
+
+.epc-button:hover {
+    background: rgba(59, 130, 246, 0.2);
+    border-color: rgba(59, 130, 246, 0.6);
+    transform: translateY(-2px);
+}
+
+@media (max-width: 768px) {
+    .epc-title {
+        font-size: 20px;
+    }
+
+    .epc-description {
+        font-size: 13px;
+    }
+
+    .epc-info {
+        padding: 20px;
+        gap: 12px;
+    }
+
+    .epc-button {
+        padding: 10px 20px;
+        font-size: 13px;
+    }
+}
