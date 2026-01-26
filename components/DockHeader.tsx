@@ -1,9 +1,8 @@
 "use client"
 
 import { useState, useEffect } from "react"
-import Link from "next/link"
 import { useTheme } from "next-themes"
-import { Sun, Moon, Home, FolderKanban, Code, FileText, Phone } from "lucide-react"
+import { Sun, Moon, Home, FolderKanban, Code, Phone } from "lucide-react"
 
 import { cn } from "@/lib/utils"
 import { Button } from "@/components/ui/button"
@@ -23,11 +22,10 @@ const DockHeader = () => {
   if (!mounted) return null
 
   const navigationItems = [
-    { icon: Home, label: "Home", href: "/" },
-    { icon: FolderKanban, label: "Projects", href: "/projects" },
-    { icon: Code, label: "Skills", href: "/skills" },
-    { icon: FileText, label: "Resume", href: "/resume" },
-    { icon: Phone, label: "Contact Me", href: "/contact" }
+    { icon: Home, label: "Home", href: "#hero" },
+    { icon: FolderKanban, label: "Projects", href: "#projects" },
+    { icon: Code, label: "Skills", href: "#about" },
+    { icon: Phone, label: "Contact Me", href: "#contact" }
   ]
 
   return (
@@ -37,7 +35,7 @@ const DockHeader = () => {
           {navigationItems.map(({ icon: Icon, label, href }) => (
             <Tooltip key={label}>
               <TooltipTrigger asChild>
-                <Link href={href} className="block">
+                <a href={href} className="block">
                   <Button
                     variant="ghost"
                     size="icon"
@@ -46,7 +44,7 @@ const DockHeader = () => {
                     <Icon className="h-4 w-4 sm:h-5 sm:w-5" />
                     <span className="sr-only">{label}</span>
                   </Button>
-                </Link>
+                </a>
               </TooltipTrigger>
               <TooltipContent side="top" className="hidden sm:block">
                 {label}
@@ -54,26 +52,7 @@ const DockHeader = () => {
             </Tooltip>
           ))}
 
-          <Tooltip>
-            <TooltipTrigger asChild>
-              <Button
-                variant="ghost"
-                size="icon"
-                className="w-9 h-9 sm:w-12 sm:h-12 rounded-full hover:bg-muted transition-all hover:scale-110"
-                onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
-              >
-                {theme === "dark" ? (
-                  <Sun className="h-4 w-4 sm:h-5 sm:w-5" />
-                ) : (
-                  <Moon className="h-4 w-4 sm:h-5 sm:w-5" />
-                )}
-                <span className="sr-only">Toggle theme</span>
-              </Button>
-            </TooltipTrigger>
-            <TooltipContent side="top" className="hidden sm:block">
-              Toggle theme
-            </TooltipContent>
-          </Tooltip>
+
         </nav>
       </header>
     </TooltipProvider>

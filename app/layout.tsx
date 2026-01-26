@@ -2,8 +2,7 @@ import { Providers } from "./providers"
 import { GeistSans } from "geist/font/sans"
 import "./globals.css"
 import DockHeader from "@/components/DockHeader"
-import Stars from "@/components/Stars"
-import SplashCursor from "@/components/SplashCursor"
+import ProceduralGroundBackground from "@/components/ui/procedural-ground-background"
 
 const geist = GeistSans
 
@@ -32,7 +31,7 @@ export default function RootLayout({
   children: React.ReactNode
 }) {
   return (
-    <html lang="en" suppressHydrationWarning> 
+    <html lang="en" suppressHydrationWarning>
       <head>
         <meta name="description" content={metadata.description} />
         <meta property="og:title" content={metadata.openGraph.title} />
@@ -42,16 +41,10 @@ export default function RootLayout({
         <meta property="og:image:height" content={`${metadata.openGraph.images[0].height}`} />
         <meta property="og:image:alt" content={metadata.openGraph.images[0].alt} />
       </head>
-      <body className={`${geist.className} antialiased`}>
+      <body className={`${geist.className} antialiased bg-black text-foreground relative`}>
         <Providers>
-          <div className="min-h-screen cosmic-bg relative overflow-hidden">
-          {/* <SplashCursor 
-  SIM_RESOLUTION={256}
-  DYE_RESOLUTION={1024}
-  COLOR_UPDATE_SPEED={15}
-  BACK_COLOR={{ r: 0.3, g: 0, b: 0.5 }}
-/> */}
-            <Stars />
+          <ProceduralGroundBackground />
+          <div className="min-h-screen relative overflow-x-hidden">
             <DockHeader />
             <main>{children}</main>
           </div>

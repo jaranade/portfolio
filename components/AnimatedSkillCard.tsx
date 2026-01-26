@@ -50,14 +50,14 @@ const AnimatedSkillCard = ({
                 </motion.div>
               ))}
             </div>
-            <div className="h-40 w-px absolute top-20 m-auto z-40 bg-gradient-to-b from-transparent via-cyan-500 to-transparent animate-move">
+            <div className="h-40 w-px absolute top-1/2 -translate-y-1/2 m-auto z-40 bg-gradient-to-b from-transparent via-cyan-500 to-transparent animate-move">
               <div className="w-10 h-32 top-1/2 -translate-y-1/2 absolute -left-10">
                 <Sparkles />
               </div>
             </div>
           </div>
         </div>
-        
+
         {/* Content */}
         <div>
           <h3 className="text-lg font-semibold text-gray-800 dark:text-white">
@@ -68,9 +68,9 @@ const AnimatedSkillCard = ({
           </p>
           <div className="flex flex-wrap gap-2">
             {items.map((item, index) => (
-              <Badge 
-                key={index} 
-                variant="secondary" 
+              <Badge
+                key={index}
+                variant="secondary"
                 className="bg-primary/10 text-primary text-xs"
               >
                 {item}
@@ -87,7 +87,7 @@ const Sparkles = () => {
   const randomMove = () => Math.random() * 2 - 1;
   const randomOpacity = () => Math.random();
   const random = () => Math.random();
-  
+
   return (
     <div className="absolute inset-0">
       {[...Array(12)].map((_, i) => (
