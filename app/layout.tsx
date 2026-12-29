@@ -1,55 +1,40 @@
-import { Providers } from "./providers"
-import { GeistSans } from "geist/font/sans"
-import "./globals.css"
-import DockHeader from "@/components/DockHeader"
-import ProceduralGroundBackground from "@/components/ui/procedural-ground-background"
+import type { Metadata, Viewport } from "next"
+import type { ReactNode } from "react"
+import "./six-views.css"
 
-const geist = GeistSans
+const title = "Joshua Ranade"
+const description =
+  "I learn how a hard problem works, break it into parts small enough to solve, and solve them. Six views of my work, my journey and what I want to build next."
 
-export const metadata = {
-  title: "Joshua Ranade",
-  description:
-    "Welcome to the personal portfolio of Joshua Ranade, where you can explore his journey, achievements, and creative work.",
+export const metadata: Metadata = {
+  metadataBase: new URL("https://www.jaranade.dev"),
+  title,
+  description,
   openGraph: {
-    title: "Joshua Ranade ",
-    description:
-      "Discover Joshua Ranade's journey, achievements, and creative projects in his personal portfolio.",
-    images: [
-      {
-        url: "/og.png",
-        width: 1920,
-        height: 1080,
-        alt: "Joshua Ranade Portfolio",
-      },
-    ],
+    title,
+    description,
+    url: "/",
+    type: "website",
+    images: [{ url: "/six-views/og.jpg", width: 1200, height: 630, alt: "Six Views of Joshua Ranade" }],
   },
+  twitter: { card: "summary_large_image" },
 }
 
-export default function RootLayout({
-  children,
-}: {
-  children: React.ReactNode
-}) {
+export const viewport: Viewport = { themeColor: "#0c1d35" }
+
+const fonts =
+  "https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,400;6..72,500&family=Shippori+Mincho+B1:wght@600&family=Pinyon+Script&display=swap"
+
+export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html lang="en">
       <head>
-        <meta name="description" content={metadata.description} />
-        <meta property="og:title" content={metadata.openGraph.title} />
-        <meta property="og:description" content={metadata.openGraph.description} />
-        <meta property="og:image" content={metadata.openGraph.images[0].url} />
-        <meta property="og:image:width" content={`${metadata.openGraph.images[0].width}`} />
-        <meta property="og:image:height" content={`${metadata.openGraph.images[0].height}`} />
-        <meta property="og:image:alt" content={metadata.openGraph.images[0].alt} />
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
+        <link rel="stylesheet" href={fonts} />
+        <link rel="preload" as="script" href="/six-views/engine.js" />
       </head>
-      <body className={`${geist.className} antialiased bg-black text-foreground relative`}>
-        <Providers>
-          <ProceduralGroundBackground />
-          <div className="min-h-screen relative overflow-x-hidden">
-            <DockHeader />
-            <main>{children}</main>
-          </div>
-        </Providers>
-      </body>
+      <body>{children}</body>
     </html>
   )
 }
