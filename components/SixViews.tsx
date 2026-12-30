@@ -1,6 +1,7 @@
 "use client"
 
 import { useEffect, useRef } from "react"
+import site from "@/content/site.json"
 
 type Site = { mount: (root: HTMLElement) => () => void }
 
@@ -12,11 +13,11 @@ declare global {
 
 let engine: Promise<Site> | null = null
 
-// public/six-views/engine.js draws every moving scene (WebGL2). The page can be read without it.
+// The engine (public/six-views/engine.….js) draws every moving scene (WebGL2). The page can be read without it.
 function loadEngine() {
   engine ??= new Promise<Site>((resolve, reject) => {
     const script = document.createElement("script")
-    script.src = "/six-views/engine.js"
+    script.src = site.engine
     script.onload = () => (window.Site ? resolve(window.Site) : reject(new Error("The engine did not start")))
     script.onerror = () => {
       engine = null
@@ -28,7 +29,7 @@ function loadEngine() {
 }
 
 export default function SixViews({ html }: { html: string }) {
-  const root = useRef<HTMLDivElement>(null)
+  const root = useRef<HTMLElement>(null)
 
   useEffect(() => {
     let gone = false
@@ -44,5 +45,5 @@ export default function SixViews({ html }: { html: string }) {
     }
   }, [])
 
-  return <div ref={root} className="page" dangerouslySetInnerHTML={{ __html: html }} />
+  return <main ref={root} className="page" dangerouslySetInnerHTML={{ __html: html }} />
 }

@@ -16,12 +16,16 @@ const nextConfig = {
   images: {
     unoptimized: true,
   },
-  // pictures and films of the page change rarely: let browsers keep them for a week
+  // every file of the page has its contents in its name: browsers may keep it for good
   async headers() {
     return [
       {
-        source: '/six-views/img/:path*',
-        headers: [{ key: 'Cache-Control', value: 'public, max-age=604800, stale-while-revalidate=2592000' }],
+        source: '/six-views/:path*',
+        headers: [{ key: 'Cache-Control', value: 'public, max-age=31536000, immutable' }],
+      },
+      {
+        source: '/six-views/og.jpg',
+        headers: [{ key: 'Cache-Control', value: 'public, max-age=86400' }],
       },
     ]
   },
