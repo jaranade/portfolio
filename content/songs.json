@@ -1,0 +1,10 @@
+{
+  "listenbrainz": "",
+  "songs": [
+    {"t": "Young Folks", "a": "Peter Bjorn and John", "i": "https://coverartarchive.org/release/3474fef2-1707-4c1b-973f-ac71557842fb/36823504619-250.jpg", "u": "https://open.spotify.com/track/4dyx5SzxPPaD8xQIid5Wjj"},
+    {"t": "Time", "a": "Pink Floyd", "i": "https://coverartarchive.org/release/956fbc58-362d-43b8-b880-3779e0508559/34025419985-250.jpg", "u": "https://open.spotify.com/track/3TO7bbrUKrOSPGRTB5MeCz"},
+    {"t": "Teenage Dream", "a": "Stephen Dawes", "i": "https://coverartarchive.org/release/59e33089-eee3-4ba1-a18a-4b9facf73af3/36190429085-250.jpg", "u": "https://open.spotify.com/track/3GWaFFi6TlPcZLYmCCHZ9O"},
+    {"t": "Under the Bridge", "a": "Red Hot Chili Peppers", "i": "https://coverartarchive.org/release/23767d15-3b52-4298-9b6b-32a4a2684618/15240926872-250.jpg", "u": "https://open.spotify.com/track/3d9DChrdc6BOeFsbrZ3Is0"},
+    {"t": "Just a Moment", "a": "Nas", "i": "https://coverartarchive.org/release/0ab7fad0-c4c3-32db-b79f-f390ec5e14e4/14416085802-250.jpg", "u": "https://open.spotify.com/track/1XaShns5Z6uqZqtxZ81A6g"}
+  ]
+}
